@@ -408,12 +408,13 @@ Back-Pack writes history entries automatically for:
 - label changes (for example "Labels: +security, −ui");
 - RAID field changes (risk score, impact, counterparty, direction, outcome, plan);
 - comments added, edited or deleted.
+- checklist changes: an item added to or removed from a checklist (recorded on both the checklist and the item), and a closed checklist being reopened automatically (section 7.13).
 
 **Not recorded in history:** changes to the **due date**. (The system log records that an issue was updated, but not what changed.)
 
 ### 7.9 Deleting an issue
 
-**Delete** (in the editor) asks *"Delete this issue?"*. If the item has comments the message says how many will be deleted with it. Deletion is permanent and removes the item's comments, label links and history. The system log records the deletion, including the title.
+**Delete** (in the editor) asks *"Delete this issue?"*. If the item has comments the message says how many will be deleted with it. Deletion is permanent and removes the item's comments, label links and history. Deleting a **checklist** does not delete the issues in it, and deleting an issue simply removes it from any checklists it was in. The system log records the deletion, including the title.
 
 ### 7.10 Field limits at a glance
 
@@ -533,11 +534,12 @@ Each column header shows a coloured dot, the column name, the **number of visibl
 
 | Part of the card | Shows |
 |---|---|
-| Top-left | The type's icon and the issue key (e.g. `ATL-12`); RAID items also show their type name in colour. |
+| Top-left | The type's icon and the issue key (e.g. `ATL-12`); RAID items and checklists also show their type name in colour. |
 | Top-right | A **priority badge**. |
 | Title | Up to three lines. |
 | Label chips | Up to three labels, then "+n" for the rest. |
 | RAID badges | For **risks**: the **score and rating** (e.g. "16 · High"). For other RAID types: the **impact** (e.g. "Impact if late: Major"). For dependencies: an arrow and the **counterparty**. For closed RAID items: the **outcome**, or "No outcome recorded". |
+| Checklist progress | For **checklists**: **"3/5 closed"** with a small progress bar, or *No items yet*. |
 | Bottom row | The **due date** (red when overdue), a **💬 comment count**, and the **assignee's avatar** (hover to see the name). |
 
 **Click** a card to open it. **Right-click** for **Edit…** or **Add Comment…** (which opens the editor on the Comments tab).
@@ -851,6 +853,7 @@ You can re-type any item. When you save:
 - fields the new type does not use are **cleared** (for example, changing a Dependency to a Task deletes its counterparty and direction; changing a Risk to an Assumption deletes its probability);
 - an outcome that does not suit the new type is removed;
 - the change is recorded in the item's history ("Type: Task → Risk"), along with the risk score or other RAID fields that changed.
+- a **checklist that still has items** cannot be re-typed until its items are removed (section 7.13).
 
 Until you press **Save**, you can switch back and nothing is lost.
 
@@ -923,7 +926,7 @@ Rows are sorted by activity, highest first.
 
 ### 12.5 Interpreting the numbers (and their limits)
 
-- **Delivery numbers are for work items only.** RAID items are summarised separately.
+- **Delivery numbers are for work items only** (tasks, bugs and features). RAID items are summarised separately, and **checklists are not counted**: a checklist is a container, so counting it as well as its items would count the same work twice.
 - **"Activity" depends on attribution.** An action is credited to your **Acting as** developer, or if that is left on *Assignee*, to the item's assignee. If one person updates everyone's items without changing "Acting as", the numbers describe the *assignees*, not the person at the keyboard.
 - **Small samples mislead.** An average turnaround over three items says little; a completion rate for a new project is noisy.
 - **Reopening resets the clock.** Moving an item out of Done discards its completed time; moving it back gives a new one, so turnaround is measured to the *latest* completion.
@@ -966,11 +969,11 @@ What happens when you open a result:
 | Kind | Fields searched (higher weight = counts more) |
 |---|---|
 | **Projects** | name (high), key (high), description. |
-| **Issues** | key such as `ATL-12` (high), title (high), description, assignee, labels. **RAID items** additionally: the words "RAID *Type*", counterparty (high), and the plan text. |
+| **Issues** | key such as `ATL-12` (high), title (high), description, assignee, labels. **RAID items** additionally: the words "RAID *Type*", counterparty (high), and the plan text. **Checklists** are also found by the word "checklist". |
 | **Comments** | the comment text, and (less) the author's name. The newest 5,000 comments are searched. |
 | **Logs** | the message and category. The newest 5,000 live log entries are searched. |
 
-Issue results show their status, project, assignee and `#labels`; RAID items start with **RAID · *Type***.
+Issue results show their status, project, assignee and `#labels`; RAID items start with **RAID · *Type***, and checklists with **Checklist ·**.
 
 ### 13.3 How the fuzzy matching works
 
@@ -1300,7 +1303,7 @@ Your data comes across because the live database is not encrypted. **Backups and
 
 ### 17.6 The database
 
-Back-Pack uses **SQLite** with these tables:
+Backpack uses **SQLite** with these tables:
 
 | Table | Holds |
 |---|---|
@@ -1310,13 +1313,24 @@ Back-Pack uses **SQLite** with these tables:
 | `activity` | Item history and developer activity. |
 | `labels`, `issue_labels` | Per-project labels and the link between issues and labels. |
 | `comments` | Comments on issues. |
+| `checklist_items` | Which issues are in which checklist (both ends are issues of the same project). |
 | `logs` | The live, hash-chained system log. |
 | `log_archives` | One permanent record per log rotation. |
 
+**Upgrades are automatic.** Each release of Backpack upgrades older databases when it first opens them (after taking a backup). The structure has evolved through six versions:
+
+| Version | Added |
+|---|---|
+| 1 | Projects, developers, issues, history, tamper-evident log. |
+| 2 | Log rotation records. |
+| 3 | Labels. |
+| 4 | RAID types and fields (the `issues` table is rebuilt; existing data is preserved). |
+| 5 | Comments. |
+| 6 | Checklists: a new issue type and the `checklist_items` table (the `issues` table is rebuilt again; existing data is preserved). |
 
 A database created by a **newer** version cannot be opened by an older app: it reports *"Database was created by a newer version of the app"* and quits, leaving your data untouched.
 
-**Reading the database yourself.** You can open a **copy** of `backpack.sqlite` with any SQLite tool to explore or report. **Never edit the live file while the app is running**: changes made outside Back-Pack bypass its validation, history and logging, and can corrupt it.
+**Reading the database yourself.** You can open a **copy** of `backpack.sqlite` with any SQLite tool to explore or report. **Never edit the live file while the app is running**: changes made outside Backpack bypass its validation, history and logging, and can corrupt it.
 
 ---
 
@@ -1458,7 +1472,7 @@ The order within a column is shared, so a re-ranking you make in one view stays 
 | **Undo** | None. Edits, moves and deletions are immediate; backups are the safety net. |
 | **Attachments** | Not supported. |
 | **Bulk operations** | No bulk edit, move, delete or label. |
-| **Relationships** | No links between issues, sub-tasks or parent/child; no automatic risk→issue conversion. |
+| **Relationships** | The only way to relate issues is a **checklist** (same project, items closed before it closes; section 6.13). No other links, sub-tasks or parent/child; no automatic risk→issue conversion. |
 | **Estimates, sprints, time tracking** | Not supported. |
 | **Customisation** | Statuses, priorities, types, risk scales and rating bands are fixed. |
 
@@ -1511,12 +1525,18 @@ Back-Pack keeps the project's issues in memory and recalculates summaries on dem
 | *"A dependency needs a counterparty: the team, vendor or system involved."* | Dependencies must name who they depend on. | Fill in **Counterparty**. |
 | *"Write something before posting a comment."* | Blank comment. | Type text. |
 | *"Comments can be up to 10,000 characters; this one is N."* | Too long. | Shorten or split. |
+| *"“…” can't be closed yet: 2 of 5 items are still open (ATL-3, ATL-7). Close or remove them first."* | A checklist can't be set to Done while any item is open. | Close those items, or remove them from the checklist (Items tab). |
+| *"“…” is already in this checklist."* | The issue was already added. | Nothing to do. |
+| *"A checklist can't contain itself."* / *"… so this would create a loop."* | Adding it would put a checklist inside itself, directly or through other checklists. | Pick a different issue; restructure the nesting. |
+| *"A checklist can only contain issues from its own project."* | An item must be in the checklist's project. | Create or attach an issue from the same project. |
+| *"… still has n linked items. Remove them before changing its type."* | A checklist with items cannot be turned into another type. | Remove its items first. |
 | *"This issue no longer exists."* / *"This comment no longer exists."* | It was deleted while you had it open. | Close and refresh your view. |
 | *"Backpack can't open its database"* (at launch) | The database can't be opened (permissions, damage, or created by a newer app version). | See Section 21.3. |
 | *"Keychain error (…). The backup encryption key is unavailable."* | macOS refused access to the key. | See Section 21.4. |
 | *"Backup is unreadable: authentication failed (wrong key or tampered file)."* | The file isn't encrypted with this Mac's key, or is damaged. | Use a backup made on this Mac; otherwise it cannot be recovered. |
 | *"Could not decrypt: …"* (log archive) | Same cause for an archive. | Same. |
 | *"⚠︎ Chain broken at #n"* | Log integrity problem. | See Section 21.5. |
+
 
 ### 21.2 "I can't see…" / "Nothing happens when…"
 
@@ -1672,6 +1692,8 @@ Please provide clear, detailed information and the correct repository for the is
 | **Audit (log level)** | A security-relevant or destructive action. |
 | **Board** | The column view of a project's items. |
 | **Chain (log)** | Each log entry's fingerprint depends on the one before. |
+| **Checklist** | An issue that groups other issues of the same project; it can only be closed when all of them are closed. |
+| **Checklist item** | An issue that has been added to a checklist. It stays an ordinary issue. |
 | **Counterparty** | The team, vendor or system a dependency involves. |
 | **Dependency** | Something needed from (or owed to) someone else. |
 | **Exposure** | The sum of open risks' scores. |
