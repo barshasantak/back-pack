@@ -327,9 +327,10 @@ An **issue** is the unit of tracking. This section covers the features common to
 | Group | Types |
 |---|---|
 | **Work items** | **Task**, **Bug**, **Feature** |
+| **Checklists** | **Checklist**: an issue that groups other issues of the same project (see [section 7.13](#713-checklists)) |
 | **RAID items** | **Risk**, **Assumption**, **Issue**, **Dependency** |
 
-The type picker lists work items first, then a divider, then the four RAID types. Type can be changed at any time (see the caveat on RAID fields in section 11.9).
+The type picker lists work items first, then **Checklist**, then a divider, then the four RAID types. Type can be changed at any time (see the caveat on RAID fields in section 11.9, and the note on checklists in section 7.13).
 
 ### 7.2 Statuses and priorities
 
@@ -441,6 +442,60 @@ Back-Pack writes history entries automatically for:
 - No attachments, sub-tasks, estimates, or links between issues.
 - Changes to due dates are not in the history.
 - Issue numbers of deleted top-numbered items can be reused.
+
+### 7.13 Checklists
+
+A **Checklist** is an issue type that groups other issues of the same project. Use one when several pieces of work must *all* be finished before something counts as done: a release, a launch, an onboarding, a handover.
+
+**What a checklist is**
+
+- A checklist is a **full issue** of its own: title, description, status, priority, assignee, due date, labels, comments and history work exactly as for any other type. It is numbered like everything else (`ATL-12`).
+- Its **items** are other issues of the **same project**. An item stays an ordinary issue: it keeps its own number, status and assignee and still appears on the board by itself.
+- One issue can be in several checklists. A checklist can also contain other checklists (for example a *Launch* checklist containing a *Legal* checklist), but **never itself and never in a loop**: if *A* contains *B*, then *B* cannot contain *A*, directly or through other checklists.
+
+**Creating a checklist.** Click **New Checklist** on the board header, or **New Issue** and set **Type** to **Checklist**, then **Save**. A new checklist starts empty. Once it is saved, an **Items** tab appears in its editor.
+
+**The Items tab**
+
+| Control | What it does |
+|---|---|
+| **New item title** + type + assignee + **Add** (or Return) | Creates a **new issue** in the project (status To Do, next number, type Task, Bug or Feature, optionally assigned) **and** puts it in the checklist. It is a real project issue: it shows up on the board and in search. |
+| **Attach Existing Issues…** | Opens a searchable list of the project's issues. **Attach** links one into the checklist. Offered: every issue of the project that is not already in the checklist and would not create a loop. |
+| **Minus button** on an item | **Removes the item from the checklist.** Only the link is removed; the issue itself stays in the project. |
+
+Each item row shows whether it is closed, its type and key, its title, its **status** and its **assignee**.
+
+**Progress.** A checklist card on the board shows **"3/5 closed"** and a small progress bar (or *No items yet*), and the Items tab shows the same. An item counts as *closed* when its status is **Done**.
+
+**Closing rules**
+
+- A checklist **cannot be closed (set to Done) while any item is open.** In the editor, *Done* is not offered while items are open and a note says how many remain. If you try anyway (for example by dragging the card to **Done**), Backpack refuses with a clear message such as *"“Release 2.0” can't be closed yet: 2 of 5 items are still open (ATL-3, ATL-7). Close or remove them first."*
+- When every item is closed, or the checklist has no items, it can be closed normally. The Items tab tells you when it is ready.
+- A nested checklist that is still open counts as an open item of the checklist around it, so checklists close from the inside out.
+- A closed checklist never contains an open item. If you **add an open item** to a closed checklist, or **reopen one of its items**, the checklist is **reopened automatically** (to *In Progress*), together with any closed checklist above it. The history of each says so. This keeps "closed" meaningful.
+- The database enforces the same rules, so they hold even if something unexpected tries to bypass the screens.
+
+**Other behaviour**
+
+- **Changing type:** a checklist that still has items cannot be changed to another type (*"Remove them before changing its type."*); an empty checklist can, and any task can become a checklist.
+- **Deleting:** deleting a checklist keeps all its items; deleting an item removes it from its checklists.
+- **Dashboard:** checklists are **not counted in the delivery numbers** (Completion Rate, Turnaround, Overdue, charts). Their items are already counted, and counting the container as well would count the same work twice.
+- **Search:** checklists are found by title, and by typing *checklist*; results start with **Checklist ·**.
+- **History:** adding and removing items, and automatic reopening, are recorded on the checklist and on the item.
+
+**Best practices**
+
+- Give a checklist an **owner** and a **due date**, like any milestone.
+- Keep it to the issues that genuinely gate the outcome; a checklist of 50 loosely related items is a backlog, not a checklist.
+- Create small issues straight from the Items tab as you think of them; attach existing issues for work that is already planned.
+- Use the board filter **Type → Checklist** to see all your checklists and their progress at a glance.
+
+**Caveats**
+
+- Items are listed in the order they were added; they cannot be re-ordered.
+- "Closed" means status **Done**: there is no separate tick box.
+- The Items tab does not open an item; close the editor and click the card (or use search).
+- Issues created from the Items tab are Tasks, Bugs or Features; to link a risk or dependency, attach it as an existing issue.
 
 ---
 
