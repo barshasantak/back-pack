@@ -1045,8 +1045,8 @@ Choose **Logs** in the sidebar.
 |---|---|
 | **Debug** | Developer detail (rarely used). |
 | **Info** | Normal operation: created, updated, moved, started, terminated. |
-| **Warning** | Something unexpected but not fatal (for example, a cleanup step failed). |
-| **Error** | An operation failed (also summarised in the security audit's *Recent errors* check). |
+| **Warning** | Something unexpected but not fatal (for example, a cleanup step failed), or **a rule of the app refusing a change**: a blank title, a duplicate name, a checklist that still has open items. These read *"Refused to …"* and do **not** count in the security audit. |
+| **Error** | An operation genuinely failed (a database, disk or Keychain problem). Also summarised in the security audit's *Recent errors* check. |
 | **Audit** | Security-relevant or destructive actions: deletions, backups, restores, permission repairs, security audits, log rotation, exports, archive deletion. |
 
 Common categories: `app`, `project`, `developer`, `issue`, `label`, `comment`, `raid`, `backup`, `security`, `logs`, `database`, `store`, `metrics`, `sample`.
