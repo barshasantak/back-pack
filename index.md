@@ -16,6 +16,7 @@ Back-Pack is built for an individual, or a small team sharing one Mac, who needs
 
 - organise work into **projects** and track each piece of work as an **issue** (a task, bug or feature);
 - see work on a **board** and decide what matters most by **dragging cards** into order;
+- group work items into **checklists** which can be tracked together, say for a release;
 - keep a **RAID log** of **risks, assumptions, issues and dependencies** alongside the work;
 - have **risk scoring** and a **heat map** for quick visual analysis;
 - record **progress notes** (comments) and see an automatic **history** of changes;
@@ -37,7 +38,8 @@ Being clear about this avoids surprises:
 | Concept | Meaning |
 |---|---|
 | **Project** | The top-level container. Every issue belongs to exactly one project. Each project has a short **key** (for example `ATL`). |
-| **Issue** | Any tracked item. In this guide, **work items** are tasks, bugs and features; **RAID items** are risks, assumptions, RAID issues and dependencies. Both are "issues" in the sense that they share the same editor, board, labels, comments and search. |
+| **Issue** | Any tracked item. In this guide, **work items** are tasks, bugs and features; **checklists** group other issues; **RAID items** are risks, assumptions, RAID issues and dependencies. All are "issues" in the sense that they share the same editor, board, labels, comments and search. |
+| **Checklist** | An issue type that contains other issues of the same project (its **items**). It shows progress such as *3/5 closed* and can only be closed when every item is closed. See [section 7.13](#713-checklists). |
 | **Issue key** | Project key plus a number, for example `ATL-12`. Numbers count up within each project. |
 | **Status** | Where an item is in its life: **To Do**, **In Progress**, **In Review**, **Done**. |
 | **Priority** | **Critical**, **High**, **Medium** or **Low**. |
@@ -73,6 +75,9 @@ Being clear about this avoids surprises:
 |                 encrypted backups and log archives                   |
 └──────────────────────────────────────────────────────────────────────┘
 ```
+
+A **checklist** is an ordinary issue whose *items* are other issues of the same project. The items remain issues in their own right (they keep their own status and assignee and still appear on the board); the checklist simply tracks how many are closed and refuses to close until they all are.
+
 ---
 
 ## 3. Getting started
@@ -136,8 +141,8 @@ Closing the window **quits the application** (there is no background mode). On q
 | Area | What it holds |
 |---|---|
 | **Sidebar** (left) | Navigation: **Management** (Projects, Developers, RAID Log), **Boards** (one entry per active project), **System** (Logs, Security & Backups). |
-| **Title bar** (top) | The window title, the global **search bar** (centre) and the **Acting as** menu (right). |
-| **Detail area** | The screen for whatever you selected in the sidebar. |
+| **Title bar** (top) | The window title, which always says **Backpack**, the global **search bar** (centre) and the **Acting as** menu (right). |
+| **Detail area** | The screen for whatever you selected in the sidebar. It starts with a large bold **page heading** that names the screen: *Projects*, *Developers*, *RAID Log*, *Logs*, *Security & Backups*, or on a board the **project's own name** (for example *Atlas Mobile*, followed by its key). |
 | **Sheets** | Pop-up windows for creating/editing issues, projects and labels. Only one is open at a time. |
 
 The sidebar can be hidden and shown with the toolbar's sidebar button. The window has a minimum size of 1100 × 700 points; the RAID Log and the board reflow their controls when the window is narrow.
@@ -904,6 +909,19 @@ The dashboard sits under the project's details on the **Projects** screen. It re
 ### 12.2 RAID Summary
 
 Appears only when the project has RAID items; see section 11.8.
+
+### 12.2.1 Checklist Summary
+
+Appears, under the four summary cards, only when the project has at least one checklist (section 6.13). Checklists are kept out of the delivery numbers above, so this is where their progress is visible.
+
+| Tile | What it shows | How it is worked out |
+|---|---|---|
+| **Open** | Checklists that are not Done, out of all checklists. | Status other than Done. |
+| **Ready to close** | Open checklists that could be closed right now. | Open, with **at least one item**, and **every item closed**. An empty checklist is not "ready": it has nothing in it yet. |
+| **Items closed** | e.g. *7/12*, with a progress bar. | Closed items out of all items, counted over the **open** checklists only. |
+| **Past due** | Open checklists whose due date has passed. | Open, with a due date before now. Turns red when above zero. |
+
+Below the tiles are the **most urgent open checklists** (at most five), each with its key, title, due date and a **3/5 closed** progress badge. They are ordered **overdue first, then the nearest due date, then undated ones, least finished first**. If there are more, a line says *"+ n more open checklist(s)"*; use the board's **Type → Checklist** filter to see them all. When every checklist is closed the list says *"No open checklists"*.
 
 ### 12.3 Charts
 
