@@ -57,8 +57,8 @@ Being clear about this avoids surprises:
 │                                                                      │
 │  ├── Labels (defined per project)                                    │
 │  └── Issues                                                          │
-│      │  Types: task · bug · feature · risk                           |
-|      |         assumption · issue · dependency                       │
+│      │  Types: task · bug · feature · checklist                      |
+|      |         risk · assumption · issue · dependency                │
 │      │                                                               │
 │      ├── Comments                                                    │
 │      ├── Labels (chosen from the project's labels)                   │
