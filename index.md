@@ -4,7 +4,7 @@
 
 ## 1. Hero Section
 
-![Back-Pack](https://raw.githubusercontent.com/barshasantak/back-pack/main/Backpack-128.png)
+![Back-Pack](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack_128.png)
  
 <br>
 
