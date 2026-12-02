@@ -1634,7 +1634,8 @@ Please provide clear, detailed information and the correct repository for the is
 
 ## 22. Quick reference
 
-Need an app overview two-pager, here it is [back-pack-app-overview](https://raw.githubusercontent.com/barshasantak/back-pack/main/assets/back-pack-app-overview.pdf){:target="_blank"}
+Need an app overview two-pager, you can download it here: [back-pack-app-overview](https://raw.githubusercontent.com/barshasantak/back-pack/main/assets/back-pack-app-overview.pdf){:target="_blank"}
+  
 ### 22.1 Keyboard shortcuts
 
 | Shortcut | Action |
