@@ -339,7 +339,7 @@ The type picker lists work items first, then **Checklist**, then a divider, then
 
 ### 7.2 Statuses and priorities
 <br>
-Priorities Classification
+Statuses Classification
 <br>
   
 | Status | Meaning (suggested) |
