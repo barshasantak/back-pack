@@ -338,17 +338,21 @@ An **issue** is the unit of tracking. This section covers the features common to
 The type picker lists work items first, then **Checklist**, then a divider, then the four RAID types. Type can be changed at any time (see the caveat on RAID fields in section 11.9, and the note on checklists in section 7.13).
 
 ### 7.2 Statuses and priorities
-
+<br>
+Statuses Classification
+<br> 
+  
 | Status | Meaning (suggested) |
 |---|---|
 | **To Do** | Not started. |
 | **In Progress** | Being worked on now. |
 | **In Review** | Work finished, awaiting review or sign-off. |
 | **Done** | Complete. Stamps the **completed time** used by the dashboard. |
-  
+
+<br>  
 Priorities Classification
 <br>  
-
+  
 | Priority | Meaning (suggested) |
 |---|---|
 | **Critical** | Drop everything: blocks release or causes serious harm. |
