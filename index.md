@@ -347,7 +347,8 @@ The type picker lists work items first, then **Checklist**, then a divider, then
 | **Done** | Complete. Stamps the **completed time** used by the dashboard. |
   
 Priorities Classification
-  
+<br>  
+
 | Priority | Meaning (suggested) |
 |---|---|
 | **Critical** | Drop everything: blocks release or causes serious harm. |
