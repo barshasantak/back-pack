@@ -1584,12 +1584,14 @@ Back-Pack keeps the project's issues in memory and recalculates summaries on dem
 | **An item due today shows as overdue** | Due dates carry a time of day (See  Section 7.7). |
 | **I see a `'` at the start of text in the CSV** | It protects spreadsheets from running text as a formula; it is intentional. |
 
+
 ### 21.3 The app won't start ("can't open its database")
 
 1. Read the message: it states the cause.
 2. If it says the database was created by a **newer version**, use the newer app (older apps cannot open it).
 3. If it mentions **permissions** or a sandbox problem, check that the data folder is yours and, if you set `BACKPACK_DATA_DIR`, that the build is allowed to use it.
 4. If the file is **damaged**: quit; in the data folder rename `backpack.sqlite`, `backpack.sqlite-wal` and `backpack.sqlite-shm` (leave `Backups` alone); relaunch (you get an empty database); then **Security & Backups → Restore…** the latest backup.
+
 
 ### 21.4 Backup or Keychain problems
 
@@ -1598,6 +1600,7 @@ Back-Pack keeps the project's issues in memory and recalculates summaries on dem
 - If the Keychain item was deleted, new backups will create a new key, but **old backups cannot be read**.
 - If **Backup freshness** keeps warning, check the **Logs** (filter *Error*) and that the disk is not full.
 
+
 ### 21.5 The log chain is reported broken
 
 1. Don't panic: it means entries don't match their fingerprints. Causes range from tampering to damage.
@@ -1605,6 +1608,7 @@ Back-Pack keeps the project's issues in memory and recalculates summaries on dem
 3. Look at **Logs** around the reported number for anything unusual.
 4. If you suspect damage, **restore** a backup made before the problem and review.
 5. Note that the next **log rotation** records that the archived chain was already broken; the break remains visible in that archive record.
+
 
 ### 21.6 Frequently asked questions
 
@@ -1631,13 +1635,14 @@ Back-Pack keeps the project's issues in memory and recalculates summaries on dem
 **Can I use a backup on another Mac?** No: it is encrypted with the original Mac's Keychain key. Copy the live data folder instead (17.5).
 
 **Does Back-Pack phone home?** No. It makes no network connections.
+
  
 ### 21.7 Report Issues
 You can report any issues here: [https://forms.gle/XDUkjJ2TJzEruakX9](https://forms.gle/XDUkjJ2TJzEruakX9){:target="_blank"}
 
 Please provide clear, detailed information and the correct repository for the issue so it can be properly triaged and addressed. 
   
-
+---
 
 ## 22. Quick reference
 
@@ -1654,6 +1659,7 @@ Need an app overview two-pager, you can download it here: [back-pack-app-overvie
 | ⌘↩ | Post Comment |
 | Return / Esc | Save / Cancel in sheets |
 | ⌘Q / ⌘W | Quit / close window (also quits) |
+
 
 ### 22.2 Limits
 
@@ -1674,6 +1680,7 @@ Need an app overview two-pager, you can download it here: [back-pack-app-overvie
 | Logs shown | latest 1,000 matching entries |
 | Search | first 300 characters per field; 6 projects / 20 issues / 10 comments / 12 log entries per search; latest 5,000 comments and log entries scanned |
 
+
 ### 22.3 Defaults
 
 | Setting | Default |
@@ -1690,6 +1697,7 @@ Need an app overview two-pager, you can download it here: [back-pack-app-overvie
 | Throughput chart | last 6 weeks |
 | RAID Log | All active projects · Open only · Sort by Exposure |
 
+
 ### 22.4 Types, statuses, priorities
 
 | Types | Task · Bug · Feature · Risk · Assumption · Issue (RAID) · Dependency |
@@ -1701,6 +1709,7 @@ Need an app overview two-pager, you can download it here: [back-pack-app-overvie
 | **Label colours** | gray · red · orange · yellow · green · teal · blue · indigo · purple · pink |
 | **Log levels** | Debug · Info · Warning · Error · Audit |
 
+
 ### 22.5 Files and folders
 
 | Path (inside the data folder) | Contents |
@@ -1708,6 +1717,7 @@ Need an app overview two-pager, you can download it here: [back-pack-app-overvie
 | `backpack.sqlite` (+ `-wal`, `-shm`) | The database |
 | `Backups/backup-YYYYMMDD-HHMMSS-mmm.bpbak` | Encrypted backups |
 | `LogArchives/logs-YYYYMMDD-HHMMSS-mmm-<first>-<last>.bplog` | Encrypted log archives |
+
 
 ### 22.6 Glossary
 
