@@ -14,7 +14,7 @@
 
 Back-Pack is built for an individual, or a small team sharing one Mac, who needs to:
 
-- organise work into **projects** and track each piece of work as an **issue** (a task, bug or feature);
+- organize work into **projects** and track each piece of work as an **issue** (a task, bug or feature);
 - see work on a **board** and decide what matters most by **dragging cards** into order;
 - group work items into **checklists** which can be tracked together, say for a release;
 - keep a **RAID log** of **risks, assumptions, issues and dependencies** alongside the work;
@@ -29,7 +29,7 @@ Back-Pack is built for an individual, or a small team sharing one Mac, who needs
 Being clear about this avoids surprises:
 
 - **It is a single-user, single-Mac application.** There is no sign-in, no sync, no sharing and no concurrent multi-user editing. Anyone who can open the app on that Mac can see and change everything.
-- **It is not a time tracker, a Gantt-chart planner or a sprint/velocity tool.** There are no estimates, story points, sprints or dependencies *between* issues (see Section [Limitations](#20-limitations-and-caveats-consolidated)).
+- **It is not a time tracker, a Gantt chart planner or a sprint/velocity tool.** There are no estimates, story points, sprints or dependencies *between* issues (see Section [Limitations](#20-limitations-and-caveats-consolidated)).
 - **It does not send notifications or emails.** Due dates and overdue warnings are visual only.
 - **It does not import data** from other tools. You can export the RAID log to CSV; there is no general export of work items.
 
@@ -122,8 +122,8 @@ Your data is a SQLite file plus two folders of encrypted files. The exact locati
 
 | How the app was built/run | Data folder |
 |---|---|
-| Built from the Xcode project (sandboxed app) | `~/Library/Containers/TaraDesignStudio.Backpack/Data/Library/Application Support/Backpack/` |
-| Run with `swift run` (not sandboxed) | `~/Library/Application Support/Backpack/` |
+| Built from the Xcode project (sand boxed app) | `~/Library/Containers/TaraDesignStudio.Backpack/Data/Library/Application Support/Backpack/` |
+| Run with `swift run` (not sand boxed) | `~/Library/Application Support/Backpack/` |
 | Either, with the `BACKPACK_DATA_DIR` environment variable set | The folder you named |
 
 These two builds use **different data folders**, so data created in one is not visible in the other. Section 17 explains the contents and how to move data between them.
@@ -141,7 +141,7 @@ Closing the window **quits the application** (there is no background mode). On q
 | Area | What it holds |
 |---|---|
 | **Sidebar** (left) | Navigation: **Management** (Projects, Developers, RAID Log), **Boards** (one entry per active project), **System** (Logs, Security & Backups). |
-| **Title bar** (top) | The window title, which always says **Backpack**, the global **search bar** (centre) and the **Acting as** menu (right). |
+| **Title bar** (top) | The window title, which always says **Backpack**, the global **search bar** (center) and the **Acting as** menu (right). |
 | **Detail area** | The screen for whatever you selected in the sidebar. It starts with a large bold **page heading** that names the screen: *Projects*, *Developers*, *RAID Log*, *Logs*, *Security & Backups*, or on a board the **project's own name** (for example *Atlas Mobile*, followed by its key). |
 | **Sheets** | Pop-up windows for creating/editing issues, projects and labels. Only one is open at a time. |
 
@@ -435,7 +435,7 @@ Back-Pack writes history entries automatically for:
 | Title | 200 characters |
 | Description | 10,000 characters |
 | RAID plan text (mitigation, validation, resolution, delivery) | 10,000 characters |
-| Counterparty (dependencies) | 100 characters, no line breaks |
+| counterparty (dependencies) | 100 characters, no line breaks |
 | Comment | 10,000 characters |
 
 ### 7.11 Best practices
@@ -512,7 +512,7 @@ Each item row shows whether it is closed, its type and key, its title, its **sta
 
 ---
 
-## 8. The board and drag-and-drop prioritisation
+## 8. The board and drag-and-drop prioritization
 
 ### 8.1 Opening a board
 
@@ -616,7 +616,7 @@ Open the **Labels** sheet with the **Labels** button on a board header or on a p
 |---|---|
 | Name | 1–30 characters, no control characters. |
 | Uniqueness | Unique **within a project**, ignoring upper/lower case ("UI" and "ui" clash). Different projects can reuse names. |
-| Colours | Ten fixed colours: gray, red, orange, yellow, green, teal, blue, indigo, purple, pink. |
+| colours | Ten fixed colours: gray, red, orange, yellow, green, teal, blue, indigo, purple, pink. |
 
 ### 9.2 Using labels
 
@@ -835,13 +835,13 @@ The heat map and the three counts respond to the **Project** choice only, not to
 
 **The list**
 
-Each row shows the type icon, the title, a subtitle (`KEY-n · Type`, for dependencies `· from/for Counterparty`, and the impact in words), and on the right the risk rating chip, the status, the outcome (or **No outcome** for closed items), the comment count, the assignee, and the date (red if overdue). **Click** a row to open it; **right-click** for **Edit…** or **Add Comment…**.
+Each row shows the type icon, the title, a subtitle (`KEY-n · Type`, for dependencies `· from/for counterparty`, and the impact in words), and on the right the risk rating chip, the status, the outcome (or **No outcome** for closed items), the comment count, the assignee, and the date (red if overdue). **Click** a row to open it; **right-click** for **Edit…** or **Add Comment…**.
 
 ### 11.7 Exporting the RAID log to CSV
 
 **Export CSV** saves exactly what the list is showing (so filter first). You choose the location in a save dialog; the suggested name is `raid-log.csv`. Columns:
 
-`Project, Key, Type, Title, Status, Priority, Owner, Probability, Impact, Score, Rating, Counterparty, Direction, Response, Outcome, Due, Labels, Created, Updated, Comments, Latest comment`
+`Project, Key, Type, Title, Status, Priority, Owner, Probability, Impact, Score, Rating, counterparty, Direction, Response, Outcome, Due, Labels, Created, Updated, Comments, Latest comment`
 
 Details:
 - **Probability, Impact, Score** are numbers; **Rating** is Low/Medium/High/Critical (risks only).
@@ -892,7 +892,7 @@ Until you press **Save**, you can switch back and nothing is lost.
 
 - RAID items cannot be **linked** to the tasks they affect or to one another; cross-reference using issue keys in text.
 - There are **no automatic escalations, reminders or conversions** (risk → issue).
-- The **5 × 5 scales and rating bands are fixed**; they cannot be customised.
+- The **5 × 5 scales and rating bands are fixed**; they cannot be customized.
 - Dragging a RAID item to Done leaves the outcome unrecorded (by design); record it in the editor.
 - The heat map shows **open risks only** and only those with both probability and impact.
 - A risk's **priority** is independent of its score; keep them consistent yourself.
@@ -987,7 +987,7 @@ What happens when you open a result:
 | **Project** | The **Projects** screen with that project selected. |
 | **Issue** | The project's **board**, with that issue's editor open. |
 | **Comment** | The project's board with the issue open on its **Comments** tab. |
-| **Log entry** | The **Logs** screen, centred on that entry (see Section 14.2). |
+| **Log entry** | The **Logs** screen, centered on that entry (see Section 14.2). |
 
 ### 13.2 What is searched
 
@@ -1499,11 +1499,11 @@ The order within a column is shared, so a re-ranking you make in one view stays 
 | **Bulk operations** | No bulk edit, move, delete or label. |
 | **Relationships** | The only way to relate issues is a **checklist** (same project, items closed before it closes; section 6.13). No other links, sub-tasks or parent/child; no automatic risk→issue conversion. |
 | **Estimates, sprints, time tracking** | Not supported. |
-| **Customisation** | Statuses, priorities, types, risk scales and rating bands are fixed. |
+| **Customization** | Statuses, priorities, types, risk scales and rating bands are fixed. |
 
-### 20.2 Behaviours that can surprise you
+### 20.2 Behaviors that can surprise you
 
-| Behaviour | Explanation |
+| Behavior | Explanation |
 |---|---|
 | **Project key can't be changed**; issues can't change project. | Keys form issue keys. Create a new project and re-enter if you must restructure. |
 | **Developers can't be renamed**. | Add a new developer, reassign, deactivate the old one. |
@@ -1547,7 +1547,7 @@ Back-Pack keeps the project's issues in memory and recalculates summaries on dem
 | *"Database error: UNIQUE constraint failed: developers.name"* | A developer with that name exists. | Use the existing one, or make the name distinct. |
 | *"That doesn't look like a valid email address."* | Email format. | Correct or leave blank. |
 | *"A label named “x” already exists in this project."* | Duplicate (case-insensitive). | Choose another name or edit the existing label. |
-| *"A dependency needs a counterparty: the team, vendor or system involved."* | Dependencies must name who they depend on. | Fill in **Counterparty**. |
+| *"A dependency needs a counterparty: the team, vendor or system involved."* | Dependencies must name who they depend on. | Fill in **counterparty**. |
 | *"Write something before posting a comment."* | Blank comment. | Type text. |
 | *"Comments can be up to 10,000 characters; this one is N."* | Too long. | Shorten or split. |
 | *"“…” can't be closed yet: 2 of 5 items are still open (ATL-3, ATL-7). Close or remove them first."* | A checklist can't be set to Done while any item is open. | Close those items, or remove them from the checklist (Items tab). |
