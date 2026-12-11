@@ -78,7 +78,6 @@ Being clear about this avoids surprises:
 
 A **checklist** is an ordinary issue whose *items* are other issues of the same project. The items remain issues in their own right (they keep their own status and assignee and still appear on the board); the checklist simply tracks how many are closed and refuses to close until they all are.
 
----
 
 ## 3. Getting started
 
@@ -132,7 +131,6 @@ These two builds use **different data folders**, so data created in one is not v
 
 Closing the window **quits the application** (there is no background mode). On quit, Back-Pack takes an automatic backup if automatic backups are on and the newest backup is more than an hour old.
 
----
 
 ## 4. The window and navigation
 
@@ -186,7 +184,6 @@ When something cannot be done (for example a name is missing or too long), Back-
 
 Messages are written in plain language where the app can validate your input itself ("A label named “ui” already exists in this project."). A few uniqueness problems are reported by the database instead, with technical wording; see the troubleshooting table in section 21.
 
----
 
 ## 5. Projects
 
@@ -253,7 +250,6 @@ It does **not** remove entries from the system log (which records that the delet
 - A duplicate key is rejected by the database with a technical message (shown in the form): *"Database error: UNIQUE constraint failed: projects.key"*. It simply means the key is already taken.
 - Deleting a project is irreversible without a backup.
 
----
 
 ## 6. Developers and "Acting as"
 
@@ -321,7 +317,6 @@ It is **not a security feature**: nothing stops you choosing someone else. It is
 - If you deactivate the developer you are currently "acting as", the menu still shows them until you choose another option.
 - Deleting a developer loses the link between them and their past history entries.
 
----
 
 ## 7. Issues (work items)
 
@@ -510,7 +505,6 @@ Each item row shows whether it is closed, its type and key, its title, its **sta
 - The Items tab does not open an item; close the editor and click the card (or use search).
 - Issues created from the Items tab are Tasks, Bugs or Features; to link a risk or dependency, attach it as an existing issue.
 
----
 
 ## 8. The board and drag-and-drop prioritization
 
@@ -597,7 +591,6 @@ Each project's board opens **unfiltered**. Filters are not remembered when you l
 - Very large boards (thousands of cards) will scroll but may feel slower.
 - Dropping *onto* a card always inserts **before** it; to place something last, drop in empty space.
 
----
 
 ## 9. Labels
 
@@ -641,7 +634,6 @@ Open the **Labels** sheet with the **Labels** button on a board header or on a p
 - There is no bulk apply, merge or reorder. Renaming a label renames it everywhere it is used.
 - Deleting a label removes it from every issue that had it.
 
----
 
 ## 10. Comments
 
@@ -715,7 +707,6 @@ Because there is no sign-in, the author is whoever you pick in **Posting as**.
 - Search matches only the **first 300 characters** of each comment (section 13).
 - A very long thread loads in full when you open the tab; this is fine for hundreds of comments but you may notice it with many thousands.
 
----
 
 ## 11. RAID tracking
 
@@ -898,7 +889,6 @@ Until you press **Save**, you can switch back and nothing is lost.
 - A risk's **priority** is independent of its score; keep them consistent yourself.
 - The RAID Log and CSV export cover **RAID items only**; there is no CSV export for work items.
 
----
 
 ## 12. The project dashboard and its metrics
 
@@ -966,7 +956,6 @@ Rows are sorted by activity, highest first.
 - Watch **Overdue** together with the **RAID Summary's** "past their date".
 - Review the dashboard at the same time each week so changes are noticeable.
 
----
 
 ## 13. Global search
 
@@ -1033,7 +1022,6 @@ Case is ignored. Within each group, results are ranked best-first.
 - Searching does **not** look in item *history*, developer names as such, or label lists on their own; labels and developers are found through the items they belong to.
 - Archived projects' items are still found.
 
----
 
 ## 14. Activity history, the system log and log rotation
 
@@ -1151,7 +1139,6 @@ An archive whose file has been removed (by the retention limit or by you) shows 
 - **Restoring an older backup** brings back that backup's log, so archives created *after* it will still be on disk but will not be listed.
 - Entries removed by retention are gone for good; the audit trail keeps only the fact that a rotation happened and the archive's fingerprint.
 
----
 
 ## 15. Backups and restore
 
@@ -1220,7 +1207,6 @@ The key is created automatically the first time you make a backup, and stored in
 - Backups cannot be opened outside Back-Pack (no manual extraction).
 - Because backups are encrypted per Mac, copying them to another Mac does not make them restorable there.
 
----
 
 ## 16. Security and privacy
 
@@ -1283,7 +1269,6 @@ Each audit is itself recorded in the system log.
 - Keep macOS up to date.
 - If you distribute the app to colleagues, build it with the **App Sandbox** and sign it with your own developer team.
 
----
 
 ## 17. Where your data lives, settings, and the database
 
@@ -1357,7 +1342,6 @@ A database created by a **newer** version cannot be opened by an older app: it r
 
 **Reading the database yourself.** You can open a **copy** of `backpack.sqlite` with any SQLite tool to explore or report. **Never edit the live file while the app is running**: changes made outside Backpack bypass its validation, history and logging, and can corrupt it.
 
----
 
 ## 18. Recommended ways of working
 
@@ -1440,7 +1424,6 @@ The order within a column is shared, so a re-ranking you make in one view stays 
 - **Labels:** lower-case, singular, no spaces if possible.
 - **Developers:** full, distinct names (avatars show initials).
 
----
 
 ## 19. Best-practice checklist
 
@@ -1481,7 +1464,6 @@ The order within a column is shared, so a re-ranking you make in one view stays 
 - [ ] Inactive developers deactivated (not deleted).
 - [ ] Log rotation on; the log verified occasionally.
 
----
 
 ## 20. Limitations and caveats (consolidated)
 
@@ -1531,7 +1513,6 @@ The order within a column is shared, so a re-ranking you make in one view stays 
 
 Back-Pack keeps the project's issues in memory and recalculates summaries on demand. It is comfortable with thousands of issues and many thousands of comments; it is not designed for very large, enterprise-scale data. The log is bounded by rotation; backups copy the whole database each time, so they grow with your data.
 
----
 
 ## 21. Troubleshooting and FAQ
 
@@ -1637,12 +1618,11 @@ Back-Pack keeps the project's issues in memory and recalculates summaries on dem
 **Does Back-Pack phone home?** No. It makes no network connections.
 
  
-### 21.7 Report Issues
+### 21.7 Reporting Issues
 You can report any issues here: [https://forms.gle/XDUkjJ2TJzEruakX9](https://forms.gle/XDUkjJ2TJzEruakX9){:target="_blank"}
 
 Please provide clear, detailed information and the correct repository for the issue so it can be properly triaged and addressed. 
   
----
 
 ## 22. Quick reference
 
