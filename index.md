@@ -96,11 +96,11 @@ On first launch Back-Pack creates its data folder and an empty database. You wil
   - **Create Project** – starts you with a clean slate;
   - **Load Sample Data** – fills the app with a realistic example so you can explore.
 
-![First Launch](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-01.png)
+![Start](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-start-00.png)
 
 > **Sample data** is offered only while there are no projects. It creates two developers (Tara Dev and Sys Admin) and two projects (**Atlas Mobile**, key `ATL`, and **Beacon API**, key `BCN`). Each project gets 14 work items, 8 RAID items, 5 labels and a few comments, with realistic dates, so the dashboard, heat map and RAID Log all have something to show. Sample data is ordinary data: delete the two projects (and the developers) when you are finished exploring.
 
-![Sample Data](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-02.png)
+![Projects](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-projects-01.png)
 
 ### 3.3 A ten-minute first walkthrough
 
@@ -191,6 +191,8 @@ A project is the highest level of organisation in Back-Pack. Every issue, label 
 
 ### 5.1 The Projects screen
 
+![Board](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-board-04.png)
+
 Choose **Projects** in the sidebar. The screen is split in two:
 
 - **Left – the project list.** Each row shows the project name and a summary such as **`ATL · 9 open of 22`** (the key, how many items are not Done, and how many there are in total, counting work items and RAID items together). Archived projects show an archive-box icon. Use **New Project** at the bottom to add one.
@@ -257,7 +259,7 @@ It does **not** remove entries from the system log (which records that the delet
 
 A developer is simply a **named person** on a list. There are no passwords, roles or permissions. Developers exist so that items can be **assigned**, comments can be **attributed**, and the dashboard can show **who has been active**.
 
-![Developers](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-03.png)
+![Developers](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-developers-02.png)
  
 ### 6.2 The Developers screen
 
@@ -366,8 +368,6 @@ There are four ways:
 
 ### 7.4 The issue editor
 
-![Issue](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-08.png)
-
 Clicking a card, a RAID Log row, or choosing a search result opens the editor as a sheet. The title reads **New Issue** / **Edit Issue**, or, for RAID types, for example **New Risk (RAID)**. Two tabs sit at the top right: **Details** and **Comments**.
 
 **Details tab fields, in order:**
@@ -455,6 +455,8 @@ Back-Pack writes history entries automatically for:
 
 A **Checklist** is an issue type that groups other issues of the same project. Use one when several pieces of work must *all* be finished before something counts as done: a release, a launch, an onboarding, a handover.
 
+![Checklist](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-checklist-08.png)
+
 **What a checklist is**
 
 - A checklist is a **full issue** of its own: title, description, status, priority, assignee, due date, labels, comments and history work exactly as for any other type. It is numbered like everything else (`ATL-12`).
@@ -512,7 +514,7 @@ Each item row shows whether it is closed, its type and key, its title, its **sta
 
 Click a project under **Boards** in the sidebar (only active projects are listed), or use **Open Board** on the project's page.
 
-![Board](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-05.png)
+![Board](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-board-05.png)
 
 ### 8.2 The header
 
@@ -798,7 +800,7 @@ On the board, RAID cards carry a coloured **type tag**, the risk **score chip** 
 
 Choose **RAID Log** in the sidebar. It lists every RAID item, across projects, and is designed for **review meetings**.
 
-![RAID](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-04.png)
+![RAID](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-raid-03.png)
 
 **Header and filters**
 
@@ -831,6 +833,8 @@ Each row shows the type icon, the title, a subtitle (`KEY-n · Type`, for depend
 ### 11.7 Exporting the RAID log to CSV
 
 **Export CSV** saves exactly what the list is showing (so filter first). You choose the location in a save dialog; the suggested name is `raid-log.csv`. Columns:
+
+![Export](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-export-09.png)
 
 `Project, Key, Type, Title, Status, Priority, Owner, Probability, Impact, Score, Rating, counterparty, Direction, Response, Outcome, Due, Labels, Created, Updated, Comments, Latest comment`
 
@@ -1050,7 +1054,7 @@ Choose **Logs** in the sidebar.
 - The list shows the **time**, a coloured **level** tag, the **category** and the **message**, newest first, up to **1,000 matching entries**. Message text can be selected and copied.
 - When you arrive from a **search result**, the screen shows a window of about 400 entries around that entry, highlights it and scrolls to it. A **Show latest** button returns to the normal view.
 
-![Logs](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-06.png)
+![Logs](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-logs-06.png)
 
 ### 14.3 Levels and categories
 
@@ -1143,6 +1147,8 @@ An archive whose file has been removed (by the retention limit or by you) shows 
 ## 15. Backups and restore
 
 ### 15.1 What a backup contains
+
+![Security](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-security-07.png)
 
 A backup is an **encrypted snapshot of the entire database**: projects, issues, comments, labels, developers, history, the live system log and rotation records. It does **not** include the `LogArchives` folder or the `Backups` folder itself.
 
@@ -1249,8 +1255,6 @@ Open **Security & Backups** and click **Run Security Audit**. Findings are sorte
 | **App Sandbox** | Whether the app is sandboxed. | **Info** for builds run outside Xcode (normal for `swift run`). |
 
 Each audit is itself recorded in the system log.
-
-![Security](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-07.png)
 
 ### 16.4 What Back-Pack does *not* protect you from
 
