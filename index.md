@@ -370,6 +370,8 @@ There are four ways:
 
 Clicking a card, a RAID Log row, or choosing a search result opens the editor as a sheet. The title reads **New Issue** / **Edit Issue**, or, for RAID types, for example **New Risk (RAID)**. Two tabs sit at the top right: **Details** and **Comments**.
 
+![Projects](https://raw.githubusercontent.com/barshasantak/back-pack/main/images/backpack-newissue-10.png)
+
 **Details tab fields, in order:**
 
 | Field | Notes |
