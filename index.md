@@ -611,7 +611,7 @@ Open the **Labels** sheet with the **Labels** button on a board header or on a p
 
 | Rule | Detail |
 |---|---|
-| Name | 1–30 characters, no control characters. |
+| Name | 1–30 characters, no control characters (emoji and scripts that use invisible joiners are fine). |
 | Uniqueness | Unique **within a project**, ignoring upper/lower case ("UI" and "ui" clash). Different projects can reuse names. |
 | colours | Ten fixed colours: gray, red, orange, yellow, green, teal, blue, indigo, purple, pink. |
 
@@ -674,7 +674,7 @@ A character counter (*n / 10,000*) appears when you get close to the limit (9,00
 | Length | 1–10,000 characters. Counted the way the database counts (Unicode scalars), so text full of emoji or accents can reach the limit sooner than it looks; the counter shows the true figure. |
 | Blank comments | Rejected (spaces, tabs and blank lines only count as blank). |
 | Line breaks | Kept; Windows/old-Mac line endings are converted to normal new lines. |
-| Control characters | Invisible control characters (other than new line and tab) are silently removed. |
+| Control characters | Control characters such as NUL, BEL and ESC (other than new line and tab) are silently removed. Invisible joiners that are part of real text (the zero-width joiner inside family and profession emoji, the zero-width non-joiner used in Persian) are kept. A comment made only of invisible characters counts as blank. |
 | Surrounding spaces | Trimmed. |
 
 ### 10.4 Authors
