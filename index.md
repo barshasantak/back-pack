@@ -202,7 +202,7 @@ The main area of the window (everything to the right of the sidebar: boards, the
 | **Reset** | Back to 100%. Greyed out when you are already at 100%. |
 | **+** | Zoom in one level. Greyed out at 150%. |
 
-**The levels** are **70%, 80%, 90%, 100%, 110%, 125% and 150%**. Each press moves one step. The same actions are in the **View** menu (*Zoom In*, *Zoom Out*, *Actual Size*) with the shortcuts in section 3.4.
+**The levels** are **70%, 80%, 90%, 100%, 110%, 125% and 150%**. Each press moves one step. The same actions are in the **View** menu (*Zoom In*, *Zoom Out*, *Actual Size*) with the shortcuts in section 4.4.
 
 **What is zoomed, and what is not**
 
