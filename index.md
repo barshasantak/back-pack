@@ -139,11 +139,13 @@ Closing the window **quits the application** (there is no background mode). On q
 | Area | What it holds |
 |---|---|
 | **Sidebar** (left) | Navigation: **Management** (Projects, Developers, RAID Log), **Boards** (one entry per active project), **System** (Logs, Security & Backups). |
-| **Title bar** (top) | The window title, which always says **Backpack**, the global **search bar** (center) and the **Acting as** menu (right). |
+| **Title bar** (top) | The window title, which always says **Backpack**, the global **search bar** (centre), the **zoom buttons** with the current level (right; section 3.6) and the **Acting as** menu (far right). |
 | **Detail area** | The screen for whatever you selected in the sidebar. It starts with a large bold **page heading** that names the screen: *Projects*, *Developers*, *RAID Log*, *Logs*, *Security & Backups*, or on a board the **project's own name** (for example *Atlas Mobile*, followed by its key). |
 | **Sheets** | Pop-up windows for creating/editing issues, projects and labels. Only one is open at a time. |
 
-The sidebar can be hidden and shown with the toolbar's sidebar button. The window has a minimum size of 1100 × 700 points; the RAID Log and the board reflow their controls when the window is narrow.
+The sidebar can be hidden and shown with the toolbar's sidebar button. A new window opens at 1500 × 900 points (smaller screens shrink it to fit) and has a minimum size of 1100 × 700; the RAID Log and the board reflow their controls when the window is narrow.
+
+
 
 ### 4.2 Sidebar entries
 
@@ -168,10 +170,14 @@ At the right of the title bar, the **Acting as** menu says **Acting as: assignee
 | **Esc** | Close search results and clear the search | While searching |
 | **⌘N** | **New Issue** (see note) | Anywhere |
 | **⇧⌘B** | **Back Up Now** | Anywhere |
+| **⌘+** (or **⌘=**) | **Zoom In** one level | Anywhere |
+| **⌘−** | **Zoom Out** one level | Anywhere |
+| **⌘0** | **Actual Size** (back to 100%) | Anywhere |
 | **⌘↩** | **Post Comment** | In the comment box |
 | **Return** | **Save** (the default button) | In the issue editor and forms |
 | **Esc** | **Cancel** | In sheets |
 | **⌘Q** / **⌘W** | Quit / close the window (which also quits) | Anywhere |
+
 
 > **⌘N creates the new issue in the project of the board you are viewing.** If you are not on a board, it uses the project currently selected on the Projects screen. If no project exists yet, nothing happens: create a project first.
 
@@ -184,6 +190,33 @@ When something cannot be done (for example a name is missing or too long), Back-
 
 Messages are written in plain language where the app can validate your input itself ("A label named “ui” already exists in this project."). A few uniqueness problems are reported by the database instead, with technical wording; see the troubleshooting table in section 21.
 
+### 4.6 Zoom
+
+The main area of the window (everything to the right of the sidebar: boards, the dashboard, the RAID Log, Developers, Logs, Security & Backups) can be made larger or smaller, like zooming a web page. Text, icons, spacing and the board all change size together.
+
+**The controls** sit in the title bar, to the left of the *Acting as* menu: the current level (for example **100%**) and three small buttons.
+
+| Button | What it does |
+|---|---|
+| **−** | Zoom out one level. Greyed out at 70%. |
+| **Reset** | Back to 100%. Greyed out when you are already at 100%. |
+| **+** | Zoom in one level. Greyed out at 150%. |
+
+**The levels** are **70%, 80%, 90%, 100%, 110%, 125% and 150%**. Each press moves one step. The same actions are in the **View** menu (*Zoom In*, *Zoom Out*, *Actual Size*) with the shortcuts in section 3.4.
+
+**What is zoomed, and what is not**
+
+- The **detail area** is zoomed. The **sidebar**, the **title bar** (including search), the **issue editor and other sheets**, alerts and menus always stay at normal size.
+- Zoom is remembered: Backpack opens at the level you last used, and it applies to every screen.
+- Zooming in makes the content area behave as if the window were smaller, so the screens reflow. If the window is small and the zoom is high, the area **scrolls** rather than squeezing the content; make the window larger to see everything again. As a guide, the content area (the window less the sidebar and the toolbar) needs to be about **800 points wide at 100% and below, 880 at 110%, 1,000 at 125% and 1,200 at 150%** (and 480, 528, 600 and 720 points tall) to avoid scrolling.
+
+**Good to know**
+
+- The zoom level is a display setting: it does not change your data, your backups or the logs.
+- A **new window opens at 1500 × 900** (a smaller screen shrinks it to fit), which is large enough for every level to show without scrolling, even with the sidebar dragged to its widest. Backpack then remembers the size you leave the window at, so a window you resized earlier keeps its size; drag a corner or double-click the title bar to enlarge it.
+- The minimum window size (1100 × 700) is unaffected by zoom. In a window that small, 110% and above scroll.
+- If you ever see an unexpected level, **Reset** returns to 100%. A value that is not one of the seven levels (for example one edited by hand in the preferences, or a level from an earlier version of Backpack) is rounded to the nearest level.
+ 
 
 ## 5. Projects
 
@@ -613,7 +646,8 @@ Open the **Labels** sheet with the **Labels** button on a board header or on a p
 |---|---|
 | Name | 1–30 characters, no control characters (emoji and scripts that use invisible joiners are fine). |
 | Uniqueness | Unique **within a project**, ignoring upper/lower case ("UI" and "ui" clash). Different projects can reuse names. |
-| colours | Ten fixed colours: gray, red, orange, yellow, green, teal, blue, indigo, purple, pink. |
+| Colours | Ten fixed colours: gray, red, orange, yellow, green, teal, blue, indigo, purple, pink. |
+
 
 ### 9.2 Using labels
 
@@ -676,6 +710,7 @@ A character counter (*n / 10,000*) appears when you get close to the limit (9,00
 | Line breaks | Kept; Windows/old-Mac line endings are converted to normal new lines. |
 | Control characters | Control characters such as NUL, BEL and ESC (other than new line and tab) are silently removed. Invisible joiners that are part of real text (the zero-width joiner inside family and profession emoji, the zero-width non-joiner used in Persian) are kept. A comment made only of invisible characters counts as blank. |
 | Surrounding spaces | Trimmed. |
+ 
 
 ### 10.4 Authors
 
@@ -1486,6 +1521,7 @@ The order within a column is shared, so a re-ranking you make in one view stays 
 | **Attachments** | Not supported. |
 | **Bulk operations** | No bulk edit, move, delete or label. |
 | **Relationships** | The only way to relate issues is a **checklist** (same project, items closed before it closes; section 6.13). No other links, sub-tasks or parent/child; no automatic risk→issue conversion. |
+| **Zoom** | Seven levels (70–150%), for the detail area only; sheets, the sidebar and the title bar are not zoomed. A window near the minimum size scrolls at 110% and above; a new window opens large enough for every level. |
 | **Estimates, sprints, time tracking** | Not supported. |
 | **Customization** | Statuses, priorities, types, risk scales and rating bands are fixed. |
 
